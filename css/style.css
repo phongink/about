@@ -137,6 +137,16 @@ svg path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;str
   80%{transform:translate(12px,10px)} 100%{transform:translate(0,0)}
 }
 
+/* Warp-jump flash — retriggered by swapping the .go class */
+#flash{
+  position:fixed;inset:0;z-index:45;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse at 50% 50%,
+    rgba(196,188,255,.85),rgba(75,59,255,.32) 42%,transparent 72%);
+}
+#flash.go{animation:flash .85s var(--ease) forwards}
+@keyframes flash{0%{opacity:0}12%{opacity:.5}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#flash{display:none}}
+
 /* No-WebGL fallback: an aurora stands in for the scene */
 body.no-webgl #webgl{display:none}
 body.no-webgl::before{
