@@ -28,6 +28,22 @@ Personal space — an immersive WebGL journey, structured like a showcase site.
 Chapter colour drives the label, the section index and the contact accent;
 the electric-blue brand colour stays fixed across the whole journey.
 
+## FX stack
+
+- **GPU nebula** — fullscreen fbm-noise shader behind the scene, tinted per
+  chapter, breathing with the ambient track and brightening during warps.
+- **Twinkling starfield** — custom point shader, per-star phase (computed in
+  the vertex stage so fp16 mobile GPUs stay precise).
+- **Hyperspace warp** — jumping chapters through the menu kicks the FOV,
+  raises streak lines and fires a flash; scroll velocity does a softer
+  version of the same and rolls the camera.
+- **Audio-reactive pulse** — a WebAudio analyser taps the ambient track's low
+  band; the hero, asteroid cores and nebula pulse with it.
+- **Chromatic type** — letters land with a collapsing red/cyan split;
+  settled titles glitch for ~100ms every few seconds.
+- **Comet trail & shockwaves** — pointer trail particles (desktop) and a
+  thin expanding ring on click/tap, both in chapter colour.
+
 ## Stack
 
 - **Three.js** — WebGL scene
